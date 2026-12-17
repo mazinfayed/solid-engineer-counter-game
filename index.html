@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>المهندس العدّاد</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+<div id="pops"></div>
+
+<section id="start" class="screen">
+  <div class="panel">
+    <div class="badge">لعبة ثلاثية الأبعاد</div>
+    <h1>المهندس العدّاد</h1>
+    <p>مرحباً أيها المهندس الصغير! ستتعرف في هذه اللعبة على الوجه والحرف والرأس، ثم تعدّها في المجسمات بلمسة من إصبعك.</p>
+    <button id="startBtn" class="big">ابدأ اللعب</button>
+    <p class="small">لا تحتاج إلى كاميرا. اسحب المجسم بإصبعك لتدويره، واضغط عليه لتعدّ.</p>
+  </div>
+</section>
+
+<section id="err" class="screen hidden">
+  <div class="panel">
+    <h1>تعذّر تشغيل اللعبة</h1>
+    <p id="errText">لم تُحمَّل اللعبة كما يجب. حدّث الصفحة بالضغط على Ctrl وF5 معاً، أو جرّب متصفحاً حديثاً مثل Chrome أو Safari.</p>
+  </div>
+</section>
+
+<header id="hud" class="hidden">
+  <div id="stage">المرحلة ١</div>
+  <div id="counter"></div>
+</header>
+
+<section id="card" class="hidden">
+  <p id="msg"></p>
+  <button id="btn" class="big hidden"></button>
+  <button id="btn2" class="big alt hidden"></button>
+</section>
+
+<section id="done" class="screen hidden">
+  <div class="panel">
+    <h1>أحسنت يا مهندس!</h1>
+    <div id="stars" aria-label="النجوم"></div>
+    <p id="doneText"></p>
+    <table>
+      <thead><tr><th>المجسم</th><th>الأوجه</th><th>الأحرف</th><th>الرؤوس</th></tr></thead>
+      <tbody id="doneRows"></tbody>
+    </table>
+    <a id="backLink" class="big link hidden" href="#">العودة إلى صفحة المسارات</a>
+    <button id="again" class="big alt">العب مرة أخرى</button>
+    <p id="backNote" class="small">ارجع الآن إلى الكتاب وانتقل إلى المسار التالي.</p>
+  </div>
+</section>
+
+<script>
+/* حارس الأخطاء: إن لم تبدأ اللعبة خلال ثوانٍ نظهر رسالة واضحة */
+(function () {
+  function show(t) {
+    var e = document.getElementById('err');
+    if (t) document.getElementById('errText').textContent = t;
+    e.classList.remove('hidden');
+    document.getElementById('start').classList.add('hidden');
+  }
+  window.__showErr = show;
+  setTimeout(function () { if (!window.__gameReady) show(); }, 6000);
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+    show('هذا المتصفح قديم ولا يشغّل اللعبة. جرّب Chrome أو Safari أو Edge بإصدار حديث.');
+  }
+})();
+</script>
+<script type="importmap">{"imports":{"three":"./libs/three.module.js"}}</script>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
