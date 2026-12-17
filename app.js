@@ -290,7 +290,7 @@ function startLearn() {
   rig.rotation.set(0.5, 0.6, 0);
   world.add(rig);
   state.mode = 'learn-intro';
-  say('هذا مكعب. سنتعلم عنه ثلاث كلمات: الوجه والحرف والرأس. اسحب المجسم بإصبعك لتدويره وانظر إليه من كل الجهات.');
+  say('هذا مكعب. هنا ثلاث كلمات جديدة عنه: الوجه والحرف والرأس. اسحب المجسم بإصبعك لتدويره وانظر إليه من كل الجهات.');
   setBtn('ابدأ بكلمة الوجه', () => learnStep(0));
   setBtn2(null);
 }
@@ -309,7 +309,7 @@ function onLearnTap(res, x, y) {
     state.mode = 'learn-done';
     say(L.ok, 'good');
     const last = state.learnIdx === 2;
-    setBtn(last ? 'هيا نعدّ' : 'التالي: ' + LEARN[state.learnIdx + 1].label, () => (last ? startCount() : learnStep(state.learnIdx + 1)));
+    setBtn(last ? 'ابدأ العدّ' : 'التالي: ' + LEARN[state.learnIdx + 1].label, () => (last ? startCount() : learnStep(state.learnIdx + 1)));
     return;
   }
   sfx.bad(); state.wrongInRound++;
@@ -403,7 +403,7 @@ function finishRound() {
   const sentence = total === 0 ? 'أحسنت! ' + lam(s.name) + ' ' + phrase(r.attr, 0) + '.' : 'أحسنت! ' + lam(s.name) + ' ' + phrase(r.attr, total) + '.';
   say(sentence + extra, 'good');
   const last = state.roundIdx === ROUNDS.length - 1;
-  setBtn(last ? 'هيا نطابق الأوصاف' : 'الجولة التالية', () => (last ? startMatch() : (state.roundIdx++, startRound())));
+  setBtn(last ? 'ابدأ مطابقة الوصف' : 'الجولة التالية', () => (last ? startMatch() : (state.roundIdx++, startRound())));
 }
 
 /* ---------- المرحلة ٣: طابق الوصف بالمجسم ---------- */
@@ -436,7 +436,7 @@ function startMatchRound() {
   layoutMatch();
   $('stage').textContent = 'المرحلة ' + num(3) + ' · الجولة ' + num(state.matchIdx + 1) + ' من ' + num(MATCH.length);
   $('counter').textContent = '';
-  say('أنا مجسم له ' + describe(SOLIDS[m.answer]) + '. من أنا؟ المس المجسم الصحيح.');
+  say('مجسم له ' + describe(SOLIDS[m.answer]) + '. ما هو؟ المس المجسم الصحيح.');
   setBtn(null); setBtn2(null);
 }
 function layoutMatch() {
@@ -486,7 +486,7 @@ function startDone() {
   const w = state.mistakes;
   const nStars = w <= 5 ? 3 : w <= 12 ? 2 : 1;
   $('stars').textContent = '★'.repeat(nStars) + '☆'.repeat(3 - nStars);
-  $('doneText').textContent = 'أنت الآن مهندس عدّاد حقيقي! تعلمت الوجه والحرف والرأس، وعددتها في المجسمات، وطابقت الوصف بالمجسم.';
+  $('doneText').textContent = 'انتهت اللعبة. تعلمت الوجه والحرف والرأس، وعددتها في المجسمات، وطابقت الوصف بالمجسم.';
   $('doneRows').innerHTML = '';
   for (const k of ['cube', 'prism', 'pyramid', 'cylinder', 'cone', 'sphere']) {
     const s = SOLIDS[k], tr = document.createElement('tr');
