@@ -328,11 +328,12 @@ const ROUNDS = [
 function countAsk(r) {
   const s = SOLIDS[r.key];
   const how = {
-    face: 'عدّ أوجه ' + s.name + ': المس كل وجه مستوٍ مرة واحدة.',
-    edge: 'عدّ أحرف ' + s.name + ': الحرف حيث يلتقي وجهان. المس كل حرف أبيض مرة واحدة.',
-    vertex: 'عدّ رؤوس ' + s.name + ': الرأس حيث تلتقي ٣ أوجه أو أكثر. المس كل نقطة بيضاء مرة واحدة.',
+    face: 'عدّ أوجه ' + s.name + '. المس كل وجه مستوٍ مرة واحدة.',
+    edge: 'عدّ أحرف ' + s.name + '. الحرف هو مكان التقاء وجهين. المس كل حرف أبيض مرة واحدة.',
+    vertex: 'عدّ رؤوس ' + s.name + '. الرأس هو نقطة التقاء ٣ أوجه أو أكثر. المس كل نقطة بيضاء مرة واحدة.',
   }[r.attr];
-  return how + ' اسحب المجسم لتراه من كل الجهات، وعندما تنتهي اضغط انتهيت. إن لم تجد شيئاً فاضغط انتهيت أيضاً.';
+  const zero = r.key === 'sphere' ? ' إن لم تجد شيئاً فاضغط انتهيت.' : '';
+  return how + ' اسحب المجسم لتدويره. وعندما تنتهي اضغط انتهيت.' + zero;
 }
 function startCount() {
   state.phase = 'count'; state.roundIdx = 0;
@@ -388,7 +389,7 @@ function finishRound() {
   const got = caughtCount();
   if (got < total) {
     wrong();
-    say('ما زالت هناك ' + ATTR_NAME[r.attr] + ' لم تعدّها. اسحب المجسم لتراه من كل الجهات.' + (state.wrongInRound >= 2 ? ' تلميح: انظر إلى العنصر الذي يومض.' : ''), 'bad');
+    say('ما زال هناك شيء لم تعدّه. اسحب المجسم لتراه من كل الجهات.' + (state.wrongInRound >= 2 ? ' تلميح: انظر إلى العنصر الذي يومض.' : ''), 'bad');
     if (state.wrongInRound >= 2) hintMissing();
     return;
   }
